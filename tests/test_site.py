@@ -171,12 +171,17 @@ def test_zotero_snapshot_is_consistent():
         assert not item["finished"] or re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["finished"]), item["title"]
 
 
-def test_fetch_zotero_normalize():
+def load_fetch_zotero():
     import importlib.util
 
     spec = importlib.util.spec_from_file_location("fetch_zotero", ROOT / "scripts" / "fetch_zotero.py")
     fz = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fz)
+    return fz
+
+
+def test_fetch_zotero_normalize():
+    fz = load_fetch_zotero()
     rec = fz.normalize({
         "key": "K", "itemType": "journalArticle", "title": "T", "date": "June 2014", "DOI": "10.1/x",
         "creators": [{"creatorType": "author", "firstName": "A", "lastName": "B"}],
@@ -187,3 +192,18 @@ def test_fetch_zotero_normalize():
     assert rec["tags"] == ["read"] and rec["finished"] == "2024-06-18" and rec["summary"] == "good"
     loose = fz.normalize({"key": "L", "itemType": "attachment", "filename": "oop_patterns.pdf"})
     assert loose["title"] == "oop patterns" and loose["url"] == ""
+
+
+def test_fetch_zotero_hides_archive():
+    colls = [
+        {"key": "F", "name": "Finance", "parentCollection": False},
+        {"key": "A", "name": "Archive", "parentCollection": False},
+        {"key": "C", "name": "Creativity", "parentCollection": "A"},
+    ]
+    items = [
+        {"key": k, "itemType": "book", "title": k, "collections": c}
+        for k, c in {"keep": ["F"], "both": ["F", "C"], "gone": ["C"], "gone2": ["A"], "unfiled": []}.items()
+    ]
+    data = load_fetch_zotero().build(colls, items)
+    assert [c["name"] for c in data["collections"]] == ["Finance"]
+    assert {i["key"]: i["collections"] for i in data["items"]} == {"keep": ["F"], "both": ["F"], "unfiled": []}

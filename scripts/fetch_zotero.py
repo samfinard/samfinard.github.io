@@ -8,6 +8,8 @@ Reading-log fields live in each item's Extra field, one per line:
     Finished: 2024-06-18
     Summary: one-line takeaway
 and finished items carry the tag "read".
+
+Anything in the top-level "Archive" collection (or its subcollections) stays off the site.
 """
 
 import json
@@ -28,6 +30,7 @@ VENUE_FIELDS = [
     "institution", "publisher", "studio", "repository",
 ]
 SKIP_TYPES = {"note", "annotation"}
+ARCHIVE = "Archive"  # top-level collection to leave off the site
 EXTRA_LINE = re.compile(r"^(Finished|Summary):\s*(.+)$", re.MULTILINE | re.IGNORECASE)
 
 
@@ -86,8 +89,21 @@ def normalize(d):
     }
 
 
+def drop_archive(collections, items):
+    """Remove the Archive collection tree, and the items that are only in it."""
+    parent = {c["key"]: c.get("parentCollection") or None for c in collections}
+    hidden = {c["key"] for c in collections if c["name"] == ARCHIVE and not parent[c["key"]]}
+    while more := {k for k, p in parent.items() if p in hidden} - hidden:
+        hidden |= more
+    return (
+        [c for c in collections if c["key"] not in hidden],
+        [d for d in items if not d.get("collections") or set(d["collections"]) - hidden],
+    )
+
+
 def build(collections, items):
     """Collections + item `data` dicts (any order) -> the JSON written to _data/."""
+    collections, items = drop_archive(collections, items)
     colls = sorted(
         ({"key": c["key"], "name": c["name"], "parent": c.get("parentCollection") or None} for c in collections),
         key=lambda c: c["name"].lower(),

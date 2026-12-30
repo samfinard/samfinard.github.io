@@ -2,11 +2,12 @@
   One Zotero collection, then its subcollections (recursive). Assigned variables are
   global in Liquid and get overwritten by the nested includes, so everything used after
   a nested include is re-derived from the include's own parameters (include.*).
+  Top-level collections (level 2) are collapsed in a <details>; subcollections are not.
 {%- endcomment -%}
 {%- assign zc_level = include.level | default: 2 -%}
 {%- assign zc_items = site.data.zotero.items | where_exp: "i", "i.collections contains include.coll.key" -%}
 <section class="zcoll zcoll--{{ zc_level }}" id="{{ include.coll.name | slugify }}">
-<h{{ zc_level }} class="zcoll__title">{{ include.coll.name | escape }} <span class="zcoll__count">{{ include.coll.count }}</span></h{{ zc_level }}>
+{% if zc_level == 2 %}<details class="zcoll__fold"><summary>{% endif %}<h{{ zc_level }} class="zcoll__title">{{ include.coll.name | escape }} <span class="zcoll__count">{{ include.coll.count }}</span></h{{ zc_level }}>{% if zc_level == 2 %}</summary>{% endif %}
 {%- if zc_items.size > 0 %}
 <ul class="zlist">
 {%- for item in zc_items %}
@@ -19,4 +20,5 @@
 {%- assign zc_next = include.level | default: 2 | plus: 1 %}
 {% include zotero-collection.html coll=sub level=zc_next %}
 {%- endfor %}
+{% if include.level == 2 %}</details>{% endif %}
 </section>
