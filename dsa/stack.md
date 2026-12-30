@@ -1,6 +1,6 @@
 ## 0. Introduction
 
-A stack is a Last In First Out data (LIFO) data structure, meaning the first elements to get removed are the most recently added elements. Imagine a stack of paper which you are continuously adding more paper to. You can only add more paper to the top of the stack, and you can only read the top sheet which is the most recently added sheet. If you want to remove 1 piece of paper, it's easiest to remove the top sheet. This is exactly how a stack in Computer Science works.
+A stack is a Last In First Out (LIFO) data structure, meaning the first elements to get removed are the most recently added elements. Imagine a stack of paper which you are continuously adding more paper to. You can only add more paper to the top of the stack, and you can only read the top sheet which is the most recently added sheet. If you want to remove 1 piece of paper, it's easiest to remove the top sheet. This is exactly how a stack in Computer Science works.
 
 | Operation | Runtime |
 | --------- | ------- |
@@ -31,7 +31,7 @@ void initialize(Stack* stack) {
 }
 
 void push(Stack* stack, int data) {
-    if (stack->top == MAX_SIZE - 1;) {
+    if (stack->top == MAX_SIZE - 1) {
         printf("Stack Overflow");
         return;
     }
@@ -39,7 +39,7 @@ void push(Stack* stack, int data) {
 }
 
 int pop(Stack* stack) {
-    if (stack->top == -1;) {
+    if (stack->top == -1) {
         printf("Stack Underflow");
         return -1;
     }
@@ -47,7 +47,7 @@ int pop(Stack* stack) {
 }
 
 int peek(Stack* stack) {
-    if (stack->top == -1;) {
+    if (stack->top == -1) {
         printf("Stack is empty");
         return -1;
     }

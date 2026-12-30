@@ -7,13 +7,13 @@
 
 ## YT Channels
 
-- [Galin Colin](https://www.youtube.com/@ColinGalen)
+- [Colin Galen](https://www.youtube.com/@ColinGalen)
 
 ## Websites
 
 - [Algorithms for competitive programming](https://cp-algorithms.com/)
 - [Tech Interview Handbook](https://www.techinterviewhandbook.org/coding-interview-study-plan/)
-- [Iuzhenglaichn's gitbook](https://liuzhenglaichn.gitbook.io/algorithm)
+- [liuzhenglaichn's gitbook](https://liuzhenglaichn.gitbook.io/algorithm)
 - [Stoimen's web log](http://www.stoimen.com/category/algorithms/)
 
 ### Visualizations
@@ -50,4 +50,4 @@
 - Algorithmic Design: supplement to CLRS
 - [Algorithms Illuminated](https://www.algorithmsilluminated.org/) by Tim Roughgarden
 - Grokking the Coding Interview: Classic interview questions with detailed explanations.
-- Heard on Wall Street: wall street brainteasers - good material on mentality/attitude.
+- Heard on the Street: wall street brainteasers - good material on mentality/attitude.
