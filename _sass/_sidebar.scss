@@ -241,6 +241,11 @@
 
   li {
     white-space: nowrap;
+
+    /* the employer line is longer than the sidebar is wide */
+    &.author__desktop {
+      white-space: normal;
+    }
   }
 
   a {

@@ -2,12 +2,18 @@
 layout: archive
 title: "Data Structures & Algorithms"
 permalink: /dsa/
-author_profile: true
 ---
 
-### Sources used [[here]](../dsa/sources.md)
+My notes on data structures and algorithms, with code and runtime analysis. See the [sources](../dsa/sources.md) I used.
 
-### Abstract Data Type
+## Articles
+
+- [Array](../dsa/array.md): how arrays sit in memory, and static vs. dynamic arrays
+- [Binary Search](../dsa/binary_search.md): finding an element in a sorted array in $O(\log n)$
+- [Stack](../dsa/stack.md): last in, first out, implemented with an array in C
+- [Hash Functions](../dsa/hash_function.md): direct addressing, collisions, and universal and perfect hashing
+
+## Abstract data types
 
 An abstract data type is different from the particular form of the data structure itself. ADT's are defined by a set of operations whereas data structures are a specific implementation of an ADT.
 
@@ -26,7 +32,11 @@ An abstract data type is different from the particular form of the data structur
 
 Note that ADTs can be implemented by other ADTs - for example, a priority queue can be implemented using a heap.
 
-## The Basics
+## Topics I'm working through
+
+The rest of my study outline. Linked topics have an article.
+
+### The Basics
 
 - Types of running time ($O, \Theta, \Omega$, worst case, best case, amortized, expected)
 - Sums, recurrence relation, logarithm rules, basic probability
@@ -36,9 +46,9 @@ Note that ADTs can be implemented by other ADTs - for example, a priority queue 
   - Pointers in C/C++ [[playlist]](https://www.youtube.com/playlist?list=PL2_aWCzGMAwLZp6LMUKI3cc7pgGsasm2_)
   - Pointers and dynamic memory - stack vs. heap [[video]](https://www.youtube.com/watch?v=_8-ht2AKyH4&ab_channel=mycodeschool)
   
-### Sorting
+#### Sorting
 
-#### Most Important
+##### Most Important
 
 - Merge Sort
   - Decision tree - **proof of $O(n \log n)$ optimality for comparison based algorithms**
@@ -46,13 +56,13 @@ Note that ADTs can be implemented by other ADTs - for example, a priority queue 
 - Quick Sort
   - Quick select with probabilistic time analysis
 
-#### Good to know
+##### Good to know
 
 - Bubble Sort
 - Insertion Sort
 - Selection Sort
 
-#### Interesting
+##### Interesting
 
 - Heap Sort
 - Radix Sort
@@ -60,9 +70,9 @@ Note that ADTs can be implemented by other ADTs - for example, a priority queue 
 - Timsort
   - Python's default sorting algorithm - derived from merge sort and insertion sort.
 
-## Data Structures
+### Data Structures
 
-### Linear Data structures
+#### Linear Data structures
 
 - [Array](../dsa/array.md)
   - [Binary Search](../dsa/binary_search.md)
@@ -74,7 +84,7 @@ Note that ADTs can be implemented by other ADTs - for example, a priority queue 
 - Matrix *and conversion to array*
   - adjacency list/matrix
 
-### Non linear data structures
+#### Non linear data structures
 
 - [Hash function](../dsa/hash_function.md) which leads to hash tables and hash sets.
 - Heap
@@ -84,26 +94,22 @@ Note that ADTs can be implemented by other ADTs - for example, a priority queue 
     - Unweighted graphs (BFS, DFS)
     - Weighted graphs (Dijkstra, Floyd-Warshall, APSP/SP, negative cycles)
 
-## Fundamental Algorithmic Paradigms
+### Fundamental Algorithmic Paradigms
 
-### Divide and Conquer
+- Divide and Conquer
+- Brute Force/Backtracking
+- Greedy
+- Dynamic Programming
+  - Rod cutting
+  - 0/1 knapsack
+  - Subset sum
+  - Longest common subsequence
+  - Edit distance
+  - Matrix multiplication
 
-### Brute Force/Backtracking
+### Advanced
 
-### Greedy
-
-### Dynamic Programming
-
-- Rod cutting
-- 0/1 knapsack
-- Subset sum
-- Longest common subsequence
-- Edit distance
-- Matrix multiplication
-
-## Advanced
-
-### Data Structures
+#### Data Structures
 
 - Trie
 - Disjoint Set (Union, Find)
@@ -115,30 +121,28 @@ Note that ADTs can be implemented by other ADTs - for example, a priority queue 
 - Authenticated DS
 - Segment Tree
 
-### Substring
+#### Substring
 
 - KMP
 - Rabin-Karp
 
-### Geometry
+#### Geometry
 
 - Shortest pair of points in $R^2$ and $R^3$
 - Convex hull
 
-### Number Theory
+#### Number Theory
 
 - Generating primes
 
-### Algorithmic time complexity (P vs. NP)
+#### Complexity theory
 
-## Advanced Algorithmic Paradigms
+- Algorithmic time complexity (P vs. NP)
 
-### Optimization
+### Advanced Algorithmic Paradigms
 
-### Randomized algorithms
-
-### Branch and Bound
-
-### Approximation Algorithms
-
-### Network Flow Algorithms
+- Optimization
+- Randomized algorithms
+- Branch and Bound
+- Approximation Algorithms
+- Network Flow Algorithms
