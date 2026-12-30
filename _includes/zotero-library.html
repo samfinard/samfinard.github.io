@@ -3,19 +3,30 @@
 {%- endcomment -%}
 {%- assign z = site.data.zotero -%}
 {%- assign finished = z.items | where_exp: "i", "i.finished != ''" | sort: "finished" | reverse -%}
+{%- assign reading = z.items | where_exp: "i", "i.tags contains 'reading'" | where_exp: "i", "i.finished == ''" -%}
 {%- assign tops = z.collections | where_exp: "c", "c.parent == nil" -%}
 <div class="zlib">
 <p class="zlib__intro">From my <a href="https://www.zotero.org/">Zotero</a> library: {{ z.items.size }} papers, books, and talks, {{ finished.size }} marked as read. Synced from Zotero daily; last updated {{ z.generated | date: "%B %-d, %Y" }}.</p>
-<nav class="zlib__toc">{% for c in tops %}<a href="#{{ c.name | slugify }}">{{ c.name | escape }}</a>{% endfor %}<a href="#recently-finished">Recently finished</a></nav>
+<nav class="zlib__toc">{% if reading.size > 0 %}<a href="#currently-reading">Currently reading</a>{% endif %}<a href="#recently-finished">Recently finished</a>{% for c in tops %}<a href="#{{ c.name | slugify }}">{{ c.name | escape }}</a>{% endfor %}</nav>
 <div class="zlib__filter">
 <input type="search" id="zfilter" placeholder="Filter by title, author, or tag…" aria-label="Filter the library">
 <span id="zfilter-status" aria-live="polite"></span>
 </div>
+{%- if reading.size > 0 %}
+<section class="zcoll zcoll--2" id="currently-reading">
+<h2 class="zcoll__title">Currently reading <span class="zcoll__count">{{ reading.size }}</span></h2>
+<ul class="zlist zlist--log">
+{%- for item in reading %}
+{% include zotero-item.html item=item log=true %}
+{%- endfor %}
+</ul>
+</section>
+{%- endif %}
 <section class="zcoll zcoll--2" id="recently-finished">
 <h2 class="zcoll__title">Recently finished <span class="zcoll__count">{{ finished.size }}</span></h2>
 <ul class="zlist zlist--log">
 {%- for item in finished limit: 10 %}
-{% include zotero-item.html item=item date=true %}
+{% include zotero-item.html item=item log=true date=true %}
 {%- endfor %}
 </ul>
 </section>

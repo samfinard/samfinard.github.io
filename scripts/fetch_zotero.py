@@ -7,7 +7,8 @@ Standard library only, so it needs no extra dependencies.
 Reading-log fields live in each item's Extra field, one per line:
     Finished: 2024-06-18
     Summary: one-line takeaway
-and finished items carry the tag "read".
+and finished items carry the tag "read". Unfinished items tagged "reading" are
+listed under "Currently reading".
 
 Anything in the top-level "Archive" collection (or its subcollections) stays off the site.
 """
