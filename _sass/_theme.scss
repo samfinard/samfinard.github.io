@@ -1,0 +1,312 @@
+/* ==========================================================================
+   COLOR THEME: masthead toggle and dark mode
+   _includes/head/theme.html sets data-theme ("light" or "dark") on <html>.
+   ========================================================================== */
+
+$dark-bg                    : #16191c;
+$dark-surface               : #21262a;
+$dark-border                : #3a4147;
+$dark-text                  : #d0d5d9;
+$dark-muted                 : #9aa4ab;
+$dark-link                  : #6cc1da;
+
+html {
+  color-scheme: light;
+}
+
+/*
+   Toggle
+   ========================================================================== */
+
+.masthead__menu {
+  display: flex;
+  align-items: center;
+
+  .greedy-nav {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.theme-toggle {
+  display: flex;
+  flex: none;
+  margin: 0 0 0 1rem;
+  padding: 2px;
+  border: 1px solid $border-color;
+  border-radius: 2em;
+  box-shadow: none;
+  background: transparent;
+
+  .no-js & {
+    display: none;
+  }
+
+  /* visually hidden, still read by screen readers */
+  input,
+  span,
+  &__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 28px;
+    margin: 0;
+    border-radius: 2em;
+    font-size: 14px;
+    color: $gray;
+    cursor: pointer;
+
+    &:hover {
+      color: $darker-gray;
+    }
+
+    &:focus-within {
+      outline: 2px solid $info-color;
+    }
+  }
+}
+
+.theme-toggle input:checked ~ i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 2em;
+  color: $darker-gray;
+  background: $lighter-gray;
+}
+
+/* leave room for the toggle and the menu button on phones */
+@media (max-width: $small) {
+  .theme-toggle label {
+    width: 26px;
+  }
+}
+
+/*
+   Dark mode. Screen only, so pages always print dark-on-white.
+   ========================================================================== */
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: $dark-bg;
+
+    body {
+      color: $dark-text;
+    }
+
+    a {
+      color: $dark-link;
+    }
+
+    ::selection {
+      color: $dark-bg;
+      background: $dark-link;
+    }
+
+    /* masthead */
+    .masthead,
+    .greedy-nav {
+      background: $dark-bg;
+      border-color: $dark-border;
+    }
+
+    .greedy-nav a {
+      color: $dark-muted;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+
+    .greedy-nav .hidden-links,
+    .author__urls {
+      background: $dark-surface;
+      border-color: $dark-border;
+
+      &:before {
+        border-color: $dark-border transparent;
+      }
+
+      &:after {
+        border-color: $dark-surface transparent;
+      }
+
+      li {
+        border-color: $dark-border;
+      }
+    }
+
+    .greedy-nav .hidden-links a:hover {
+      background: $dark-border;
+    }
+
+    .theme-toggle {
+      border-color: $dark-border;
+
+      label {
+        color: $dark-muted;
+
+        &:hover {
+          color: #fff;
+        }
+      }
+
+      input:checked ~ i {
+        color: #fff;
+        background: $dark-border;
+      }
+    }
+
+    /* sidebar */
+    .author__avatar img {
+      border-color: $dark-border;
+    }
+
+    .author__urls a {
+      color: inherit;
+    }
+
+    @include breakpoint($large) {
+      .author__urls {
+        background: transparent;
+      }
+    }
+
+    .btn--inverse {
+      color: $dark-text !important;
+      border-color: $dark-border !important;
+      background-color: $dark-surface;
+    }
+
+    .social-icons .fa,
+    .social-icons .fa-github {
+      color: $dark-text;
+    }
+
+    .social-icons .fa-linkedin {
+      color: #4aa8dc;
+    }
+
+    /* content */
+    p > code,
+    a > code,
+    li > code,
+    figcaption > code,
+    td > code {
+      background: $dark-surface;
+      border-color: $dark-border;
+    }
+
+    hr,
+    table,
+    thead,
+    th,
+    td {
+      border-color: $dark-border;
+    }
+
+    thead {
+      background-color: $dark-surface;
+    }
+
+    input[type="search"] {
+      color: $dark-text;
+      background-color: $dark-surface;
+      border-color: $dark-border;
+    }
+
+    .page__footer {
+      color: $dark-muted;
+      background-color: $dark-surface;
+      border-color: $dark-border;
+
+      a,
+      .fas,
+      .fab {
+        color: inherit;
+      }
+    }
+
+    /* Resources library */
+    .zlib__filter {
+      background: $dark-bg;
+    }
+
+    .zcoll__title,
+    .zitem {
+      border-color: $dark-border;
+    }
+
+    .zlib__intro,
+    .zlib__filter #zfilter-status,
+    .zcoll__count,
+    .zitem__meta,
+    .zitem__date {
+      color: $dark-muted;
+    }
+
+    .zitem__summary {
+      color: $dark-text;
+    }
+
+    .zitem__read {
+      color: #6cc792;
+      border-color: #6cc792;
+    }
+
+    .ztag {
+      color: $dark-text;
+      background: $dark-surface;
+
+      &:hover {
+        background: $dark-border;
+      }
+    }
+
+    /* code blocks: the light theme's body and comment grays are unreadable on dark */
+    div.highlighter-rouge,
+    figure.highlight {
+      background-color: $dark-surface;
+      border-color: $dark-border;
+
+      &:before {
+        background-color: $dark-border;
+      }
+    }
+
+    .highlight {
+      .err, .g, .l, .n, .p, .ge, .go, .gp, .gs, .gt, .ld,
+      .na, .nl, .nn, .nx, .py, .w, .sd, .sh {
+        color: $dark-text;
+      }
+
+      .c, .cm, .c1, .sb {
+        color: $dark-muted;
+      }
+
+      .x, .gh, .gu, .kc, .no, .ni, .ne, .se {
+        color: #f0834f;
+      }
+
+      .gr, .kt, .sr {
+        color: #f47a77;
+      }
+    }
+  }
+}

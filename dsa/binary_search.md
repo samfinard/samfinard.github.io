@@ -1,6 +1,6 @@
 ## Problem
 
-Given a **sorted** array $A$ and an element $t$, return the index of $A[t]$, or $-1$ if it's not in the array.
+Given a **sorted** array $A$ and an element $t$, return the index of $t$ in $A$, or $-1$ if it's not in the array.
 
 ## Pseudocode in words (intuitive explanation)
 
@@ -18,9 +18,9 @@ def binary_search(arr, t):
     r = len(arr) - 1
     while l <= r:
         m = (l + r) // 2
-        if arr[m] == target:
+        if arr[m] == t:
             return m
-        elif arr[m] < target:
+        elif arr[m] < t:
             l = m + 1
         else:
             r = m - 1
@@ -50,5 +50,5 @@ $$\log_a(n) = \dfrac{\log_b(n)}{c} \implies O(\log_a(n)) = O(\log_b(n)) = O(\log
 
 ### Related LeetCode Problems
 
-1. [Saerch a 2d sorted matrix](https://leetcode.com/problems/search-a-2d-matrix/description/)
+1. [Search a 2d sorted matrix](https://leetcode.com/problems/search-a-2d-matrix/description/)
 2. [Search a rotated sorted array](https://leetcode.com/problems/search-in-rotated-sorted-array/description/)

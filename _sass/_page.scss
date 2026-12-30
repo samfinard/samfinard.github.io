@@ -34,6 +34,18 @@
   }
 }
 
+/* pages without the profile sidebar: one centered column */
+.no-sidebar .page,
+.no-sidebar .archive {
+  float: none;
+  width: auto;
+  max-width: 50rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .page__title {
   margin-top: 0;
   line-height: 1;

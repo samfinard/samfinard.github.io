@@ -23,7 +23,7 @@ author:
   avatar           : "headshot.jpeg"
   name             : "Sam Finard"
   bio              : "Computer Science and Fixed Income"
-  employer         : "Trutino Capital | 1185 Avenue of the Americas"
+  employer         : "Trutino Capital Management"
   email            : "samfinard@gmail.com"
   github           : "samfinard"
   linkedin         : "sam-finard"
@@ -104,7 +104,7 @@ defaults:
       type: pages
     values:
       layout: single
-      author_profile: true
+      author_profile: false # the profile sidebar is only on the homepage (pages/about.md turns it on)
 
 
 # Sass/SCSS

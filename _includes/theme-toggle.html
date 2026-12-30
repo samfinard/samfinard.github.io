@@ -1,0 +1,13 @@
+<fieldset class="theme-toggle" id="theme-toggle">
+  <legend class="theme-toggle__legend">Color theme</legend>
+  <label title="Light"><input type="radio" name="theme" value="light"><i class="fas fa-sun" aria-hidden="true"></i><span>Light</span></label>
+  <label title="Dark"><input type="radio" name="theme" value="dark"><i class="fas fa-moon" aria-hidden="true"></i><span>Dark</span></label>
+  <label title="System"><input type="radio" name="theme" value="system"><i class="fas fa-desktop" aria-hidden="true"></i><span>System</span></label>
+</fieldset>
+<script>
+  (function () {
+    var toggle = document.getElementById("theme-toggle");
+    toggle.querySelector('input[value="' + window.siteTheme.get() + '"]').checked = true;
+    toggle.addEventListener("change", function (e) { window.siteTheme.set(e.target.value); });
+  })();
+</script>

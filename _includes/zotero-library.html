@@ -5,7 +5,7 @@
 {%- assign finished = z.items | where_exp: "i", "i.finished != ''" | sort: "finished" | reverse -%}
 {%- assign tops = z.collections | where_exp: "c", "c.parent == nil" -%}
 <div class="zlib">
-<p class="zlib__intro">Everything in my <a href="https://www.zotero.org/">Zotero</a> library: {{ z.items.size }} papers, books, and talks, {{ finished.size }} marked as read. Synced from Zotero daily; last updated {{ z.generated | date: "%B %-d, %Y" }}.</p>
+<p class="zlib__intro">From my <a href="https://www.zotero.org/">Zotero</a> library: {{ z.items.size }} papers, books, and talks, {{ finished.size }} marked as read. Synced from Zotero daily; last updated {{ z.generated | date: "%B %-d, %Y" }}.</p>
 <nav class="zlib__toc">{% for c in tops %}<a href="#{{ c.name | slugify }}">{{ c.name | escape }}</a>{% endfor %}<a href="#recently-finished">Recently finished</a></nav>
 <div class="zlib__filter">
 <input type="search" id="zfilter" placeholder="Filter by title, author, or tag…" aria-label="Filter the library">
@@ -25,8 +25,9 @@
 {%- assign unfiled = z.items | where_exp: "i", "i.collections.size == 0" -%}
 {%- if unfiled.size > 0 %}
 <section class="zcoll zcoll--2" id="unfiled">
-<h2 class="zcoll__title">Unfiled <span class="zcoll__count">{{ unfiled.size }}</span></h2>
+<details class="zcoll__fold"><summary><h2 class="zcoll__title">Unfiled <span class="zcoll__count">{{ unfiled.size }}</span></h2></summary>
 <ul class="zlist">{% for item in unfiled %}{% include zotero-item.html item=item %}{% endfor %}</ul>
+</details>
 </section>
 {%- endif %}
 </div>
@@ -36,6 +37,7 @@
   var status = document.getElementById("zfilter-status");
   var items = document.querySelectorAll(".zlib .zitem");
   var sections = Array.prototype.slice.call(document.querySelectorAll(".zlib .zcoll")).reverse();
+  var folds = document.querySelectorAll(".zlib .zcoll__fold");
   function apply() {
     var q = input.value.trim().toLowerCase();
     var tag = q.indexOf("#") === 0 ? "|" + q.slice(1) + "|" : null;
@@ -49,8 +51,30 @@
     sections.forEach(function (s) {
       s.hidden = q && !s.querySelector(".zitem:not([hidden])");
     });
+    /* open the collections while filtering, then put them back as they were */
+    folds.forEach(function (d) {
+      if (q) {
+        if (!d.dataset.was) d.dataset.was = d.open ? "open" : "closed";
+        d.open = true;
+      } else if (d.dataset.was) {
+        d.open = d.dataset.was === "open";
+        delete d.dataset.was;
+      }
+    });
     status.textContent = q ? shown + " match" + (shown === 1 ? "" : "es") : "";
   }
+  /* a link to a collection opens it */
+  function reveal(hash) {
+    var target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    var fold = target && (target.querySelector(".zcoll__fold") || target.closest(".zcoll__fold"));
+    if (fold) fold.open = true;
+  }
+  document.querySelector(".zlib__toc").addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (a) reveal(a.hash);
+  });
+  window.addEventListener("hashchange", function () { reveal(location.hash); });
+  reveal(location.hash);
   input.addEventListener("input", apply);
   document.querySelector(".zlib").addEventListener("click", function (e) {
     var t = e.target.closest(".ztag");

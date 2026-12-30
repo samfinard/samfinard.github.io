@@ -38,6 +38,11 @@
     margin-left: 0.75em;
     font-size: $type-size-6;
     color: $gray;
+
+    /* otherwise its margin sticks out past the full-width input on phones */
+    &:empty {
+      display: none;
+    }
   }
 }
 
@@ -56,6 +61,37 @@
 .zcoll--3,
 .zcoll--4 {
   margin-left: 0.25em;
+}
+
+/* collapsed top-level collections: the whole heading row is the control */
+.zcoll__fold > summary {
+  position: relative;
+  padding-left: 1.1em;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 0.15em;
+    border: solid transparent;
+    border-width: 0.35em 0 0.35em 0.5em;
+    border-left-color: $gray;
+    transition: transform 0.15s;
+  }
+
+  .zcoll__title {
+    margin-top: 0.4em;
+  }
+}
+
+.zcoll__fold[open] > summary:before {
+  transform: rotate(90deg);
 }
 
 .zcoll__count {

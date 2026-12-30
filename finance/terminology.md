@@ -1,16 +1,22 @@
+---
+title: "Finance"
+permalink: /finance/
+redirect_from: /finance/terminology/
+---
+
 ## The Greeks
 
 1. Delta $\Delta$: Rate of change in options price per one unit change in the price of the underlying asset. Positive for call and negative for put. $\Delta = \frac{\partial V}{\partial S}$ where $V$ is the options price and $S$ is the price of the underlying asset.
 2. Gamma $\Gamma$: Rate of change of delta per one unit change in the price of the underlying asset. Therefore always positive. $\Gamma = \frac{\partial^2 V}{\partial S^2} = \frac{\partial \Delta}{\partial S}$
-3. Vega $\nu$: Sensitivity of options price to 1% change in implied volitility of underlying asset. At its maximum when the option price is at the money. $\nu = \frac{\partial\Nu}{\partial\sigma}$ where $\Nu$ is the price of the option and $\sigma$ is volatility.
-4. Theta $\Theta$: Rate of change in options price per one-day decrease in time to expiry. Always negative. $\Theta = \frac{\partial V}{\partial T}$ where $V$ is the price of the option (call or put) and $t$ is the time to expiry.
-5. Rho $\rho$: Sensitivty of options price to 1% change in intereset rates. $\rho = \frac{\partial V}{\partial r}$ where $V$ is the price of the option (call or put) and $r$ is the risk-free interest rate.
+3. Vega $\nu$: Sensitivity of options price to 1% change in implied volatility of underlying asset. At its maximum when the option price is at the money. $\nu = \frac{\partial V}{\partial\sigma}$ where $V$ is the price of the option and $\sigma$ is volatility.
+4. Theta $\Theta$: Rate of change in options price per one-day decrease in time to expiry. Always negative. $\Theta = -\frac{\partial V}{\partial T}$ where $V$ is the price of the option (call or put) and $T$ is the time to expiry.
+5. Rho $\rho$: Sensitivity of options price to 1% change in interest rates. $\rho = \frac{\partial V}{\partial r}$ where $V$ is the price of the option (call or put) and $r$ is the risk-free interest rate.
 
 ## Fixed Income Securities
 
 ### Bond
 
-- A debt security under which the issuer owes the holders a debt and (depending on terms) must pay fixed or floating interest (coupon) and repay the princial at maturity date. Interest is payable at fixed intervals (annual, quarterly, etc.)
+- A debt security under which the issuer owes the holders a debt and (depending on terms) must pay fixed or floating interest (coupon) and repay the principal at maturity date. Interest is payable at fixed intervals (annual, quarterly, etc.)
 - Ownership can be transferred in secondary markets
 - Low risk
 - Issues by governments and corporations so they can raise money
@@ -21,7 +27,7 @@
 
 #### Cap
 
-- If interest rates rise *above* the strike(predefined level), seller compensates buyer for the differences (calculates using $\Delta$ and principal)
+- If interest rates rise *above* the strike (predefined level), seller compensates buyer for the differences (calculates using $\Delta$ and principal)
 
 #### Floor
 
@@ -37,7 +43,7 @@
 - Can be used to hedge against price volatility
 - Reflects expectation of market
 - Spot price: current market price for underlying asset
-- Futurs price: Price set for futures delivery
+- Futures price: Price set for futures delivery
 
 ### Swaps (linear)
 
